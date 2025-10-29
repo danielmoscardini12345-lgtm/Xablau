@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XABLAU XITER IOS 1.118.1</title>
+<style>
+  /* 🌌 Fundo com estrelas */
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  /* Fundo de estrelas sutil */
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url("https://i.ibb.co/CBbjW4S/stars.png") repeat;
+    opacity: 0.4;
+    animation: moveStars 100s linear infinite;
+  }
+
+  @keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: -8000px 4000px; }
+  }
+
+  /* Painel principal */
+  .panel {
+    position: relative;
+    z-index: 1;
+    width: 340px;
+    background: rgba(15, 15, 15, 0.92);
+    border-radius: 16px;
+    box-shadow: 0 0 14px rgba(255, 0, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+  }
+
+  /* Cabeçalho */
+  .header {
+    background: linear-gradient(90deg, #ff2424, #b81313);
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+  }
+
+  /* Abas quadradas */
+  .tabs {
+    display: flex;
+    background: #111;
+    border-bottom: 2px solid #ff2424;
+  }
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 9px 0;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 13px;
+    border-right: 1px solid #222;
+  }
+
+  .tab:last-child {
+    border-right: none;
+  }
+
+  .tab.active {
+    background: #ff2424;
+    color: #fff;
+    box-shadow: 0 0 8px #ff2424;
+  }
+
+  /* Conteúdo */
+  .content {
+    padding: 14px;
+    color: #fff;
+    font-size: 13px;
+    min-height: 140px;
+    box-sizing: border-box;
+  }
+
+  /* Linhas */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff2424;
+    border-radius: 3px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1.5px solid #ff2424;
+    margin: 10px 0;
+  }
+
+  /* Slider e valor */
+  .fov-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slider {
+    width: 75%;
+    appearance: none;
+    height: 6px;
+    background: #ff2424;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  .slider-value {
+    color: #fff;
+    font-size: 12px;
+    width: 40px;
+    text-align: right;
+  }
+
+  .dropdown {
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 12px;
+  }
+
+  /* 💫 Botão de injeção */
+  .inject-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #ff2424, #b81313);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.25s;
+    box-shadow: 0 0 10px rgba(255, 36, 36, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inject-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 15px #ff5555;
+  }
+
+  .inject-btn::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: rgba(255,255,255,0.25);
+    transform: skewX(-25deg);
+    transition: 0.4s;
+  }
+
+  .inject-btn:active::after {
+    left: 120%;
+  }
+
+  .info p {
+    margin: 4px 0;
+    font-size: 13px;
+  }
+
+  .version {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    padding-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="panel">
+  <div class="header">XABLAU XITER IOS 1.118.1</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="openTab('config', event)">Config</div>
+    <div class="tab" onclick="openTab('aim', event)">Aim</div>
+    <div class="tab" onclick="openTab('info', event)">Info</div>
+  </div>
+
+  <!-- CONFIG -->
+  <div class="content" id="config" style="display:block;">
+    <div class="row"><input type="checkbox"> <label>Ativar Aimbot</label></div>
+    <div class="row"><input type="checkbox"> <label>No Recoil</label></div>
+    <hr>
+    <div class="row"><input type="checkbox"> <label>Cabeça + Seta</label></div>
+    <div class="row"><input type="checkbox"> <label>Circulo do FOV</label></div>
+
+    <div class="fov-container">
+      <label>Regular FOV</label>
+      <input type="range" min="0" max="500" value="0" class="slider" id="fovSlider" oninput="updateFovValue()">
+      <span class="slider-value" id="fovValue">0</span>
+    </div>
+
+    <select class="dropdown">
+      <option>Cabeça</option>
+      <option>Peito</option>
+      <option>Corpo</option>
+    </select>
+  </div>
+
+  <!-- AIM -->
+  <div class="content" id="aim" style="display:none;">
+    <div class="row"><input type="checkbox"> <label>Strafe Auto</label></div>
+    <div class="row"><input type="checkbox"> <label>120 FPS</label></div>
+    <div class="row"><input type="checkbox"> <label>Esp Aim</label></div>
+    <div class="row"><input type="checkbox"> <label>Aim Drag</label></div>
+    <hr>
+    <button class="inject-btn" onclick="injectAnim()">INJETAR</button>
+  </div>
+
+  <!-- INFO -->
+  <div class="content info" id="info" style="display:none;">
+    <p>DESENVOLVEDOR: @apelaxablauff1</p>
+    <p>SUPORTE: @apelaxablauff1</p>
+    <hr>
+  </div>
+
+  <div class="version">Versão: 1.118.1</div>
+</div>
+
+<script>
+function openTab(tabName, event) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+  document.getElementById(tabName).style.display = 'block';
+  event.target.classList.add('active');
+}
+
+/* FOV */
+function updateFovValue() {
+  document.getElementById("fovValue").innerText = document.getElementById("fovSlider").value;
+}
+
+/* 💥 Animação botão INJETAR */
+function injectAnim() {
+  const btn = document.querySelector('.inject-btn');
+  btn.innerText = "INJETANDO...";
+  btn.style.background = "linear-gradient(90deg,#14ff89,#11c75c)";
+  btn.style.boxShadow = "0 0 15px #11c75c";
+  setTimeout(() => {
+    btn.innerText = "INJETAR";
+    btn.style.background = "linear-gradient(90deg, #ff2424, #b81313)";
+    btn.style.boxShadow = "0 0 10px rgba(255,36,36,0.4)";
+  }, 1800);
+}
+</script>
+
+</body>
+</html>
